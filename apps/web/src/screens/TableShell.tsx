@@ -14,11 +14,8 @@ import {
 import type { ReactNode } from 'react';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { ChatPanel } from '../components/Chat';
-<<<<<<< HEAD
-import { getGameUI } from '../games';
-=======
 import { PlayLog } from '../components/PlayLog';
->>>>>>> upstream/main
+import { getGameUI } from '../games';
 import { PixelAvatar } from '../components/pixel/PixelAvatar';
 import { Button, IconButton, Segmented, Sheet, toast } from '../components/ui';
 import { replyChat } from '../lib/ai/agent';
