@@ -946,28 +946,54 @@ function RoundResult({
           </div>
         )}
         <div className="sz-res-hands">
-          {[0, 1, 2, 3].map((s) => (
-            <div key={s} className="sz-res-hand">
-              <span>{ctl.players[s].name}</span>
-              <div>
-                {r.wins
-                  .filter((w) => w.seat === s)
-                  .flatMap((w) => [w.tile])
-                  .map((t) => (
-                    <MahjongTile
-                      key={`w-${t.id}`}
-                      tile={shownTile(t)}
-                      w="var(--rw)"
-                      highlight
-                      badge={tileBadge(t)}
-                      cornerTile={subCorner(t)}
-                      joker={isJokerTile(t)}
-                      className={t.sub ? 'is-sub' : undefined}
-                    />
+          {[0, 1, 2, 3].map((s) => {
+            const win = r.wins.find((w) => w.seat === s);
+            const p = v.players[s];
+            // 自摸时胡的那张牌已经在手牌里，先拿掉，再作为最后一张「胡牌张」展示
+            const hand = (p.hand ?? []).filter(
+              (t) => !(win && win.selfDrawn && t.id === win.tile.id),
+            );
+            const meldName = (m: SZ.SzMeldView) =>
+              m.kongType === 'an'
+                ? '暗杠'
+                : m.kongType === 'ba'
+                  ? '补杠'
+                  : m.kongType === 'zhi'
+                    ? '明杠'
+                    : m.type === 'chi'
+                      ? '吃'
+                      : '碰';
+            return (
+              <div key={s} className={`sz-res-hand ${win ? 'is-winner' : ''}`}>
+                <span className="sz-res-name">
+                  {ctl.players[s].name}
+                  {win && (
+                    <i className="sz-res-hu">
+                      {win.selfDrawn ? '自摸' : win.robbing ? '抢杠' : '胡'}
+                    </i>
+                  )}
+                </span>
+                <div>
+                  {p.melds.map((m, mi) => (
+                    <span key={`m-${mi}`} className="sz-res-meld">
+                      <small>{meldName(m)}</small>
+                      <span className="sz-res-meld__tiles">
+                        {(m.tiles ?? []).map((t) => (
+                          <MahjongTile
+                            key={t.id}
+                            tile={shownTile(t)}
+                            w="var(--rw)"
+                            badge={tileBadge(t)}
+                            cornerTile={subCorner(t)}
+                            joker={isJokerTile(t)}
+                            className={t.sub ? 'is-sub' : undefined}
+                          />
+                        ))}
+                      </span>
+                    </span>
                   ))}
-                {v.players[s].melds
-                  .flatMap((m) => m.tiles ?? [])
-                  .map((t) => (
+                  {p.melds.length > 0 && <i className="sz-gap" />}
+                  {hand.map((t) => (
                     <MahjongTile
                       key={t.id}
                       tile={shownTile(t)}
@@ -978,20 +1004,24 @@ function RoundResult({
                       className={t.sub ? 'is-sub' : undefined}
                     />
                   ))}
-                {v.players[s].melds.length > 0 && <i className="sz-gap" />}
-                {v.players[s].hand?.map((t) => (
-                  <MahjongTile
-                    key={t.id}
-                    tile={t}
-                    w="var(--rw)"
-                    badge={tileBadge(t)}
-                    joker={isJokerTile(t)}
-                      className={t.sub ? 'is-sub' : undefined}
-                  />
-                ))}
+                  {win && (
+                    <span className="sz-res-win">
+                      <small>胡牌张</small>
+                      <MahjongTile
+                        tile={shownTile(win.tile)}
+                        w="var(--rw)"
+                        highlight
+                        badge={tileBadge(win.tile)}
+                        cornerTile={subCorner(win.tile)}
+                        joker={isJokerTile(win.tile)}
+                        className={win.tile.sub ? 'is-sub' : undefined}
+                      />
+                    </span>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </Sheet>
