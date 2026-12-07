@@ -76,18 +76,6 @@ export const GAME_UIS: GameUI[] = [
     people: '4 人 · 血战到底',
   },
   {
-    id: 'hangzhou',
-    Board: lazy(() => import('./hangzhou/HangzhouBoard')),
-    tint: ['#8a5a3c', '#452a1d'],
-    showcase: [],
-    tiles: [
-      { id: 1, suit: 'wan', rank: 8 },
-      { id: 2, suit: 'jian', rank: 1 },
-      { id: 3, suit: 'tong', rank: 9 },
-    ],
-    people: '4 人 · 白板财神',
-  },
-  {
     id: 'suichang',
     Board: lazy(() => import('./suichang/SuichangBoard')),
     RulesExtra: lazy(() => import('./suichang/SuichangRules')),

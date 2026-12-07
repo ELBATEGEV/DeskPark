@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { sz as SZ } from '../src';
-import { Rng, hz, simulate, sz, suichang } from '../src';
+import { Rng, simulate, sz, suichang } from '../src';
+import { hzKindOf, hzTileOf } from '../src/mahjong/tiles136';
 
 type Tile = SZ.Tile;
 type State = SZ.SzState;
@@ -15,7 +16,7 @@ class Pool {
   one(kind: number): Tile {
     const copy = this.used.get(kind) ?? 0;
     this.used.set(kind, copy + 1);
-    return hz.hzTileOf(kind * 4 + (copy % 4));
+    return hzTileOf(kind * 4 + (copy % 4));
   }
   tiles(spec: string): Tile[] {
     const out: Tile[] = [];
@@ -36,7 +37,7 @@ class Pool {
   }
 }
 
-const kindOf = (spec: string) => hz.hzKindOf(new Pool().tiles(spec)[0]);
+const kindOf = (spec: string) => hzKindOf(new Pool().tiles(spec)[0]);
 
 const CTX: SZ.WinContext = {
   selfDrawn: false,
@@ -50,7 +51,7 @@ const CTX: SZ.WinContext = {
 const win = (spec: string, melds: SZ.MeldShape[] = [], jokerKind: number | null = null, ctx = {}) => {
   const tiles = new Pool()
     .tiles(spec)
-    .map((t) => (jokerKind !== null && hz.hzKindOf(t) === jokerKind ? { ...t, joker: true } : t));
+    .map((t) => (jokerKind !== null && hzKindOf(t) === jokerKind ? { ...t, joker: true } : t));
   const opts = ctx as Record<string, unknown>;
   const winningTileId =
     (opts.winningTileId as number | undefined) ??
@@ -119,7 +120,7 @@ describe('遂昌麻将 · 牌与开局', () => {
     expect(s.wall).toHaveLength(48);
     expect(s.reserve).toHaveLength(34);
     expect(s.flip).not.toBeNull();
-    const flipKind = hz.hzKindOf(s.flip!);
+    const flipKind = hzKindOf(s.flip!);
     expect(s.jokerKind).toBe(flipKind);
     const allTiles = [
       ...s.wall,
@@ -131,7 +132,7 @@ describe('遂昌麻将 · 牌与开局', () => {
     expect(allTiles.filter((t) => t.joker)).toHaveLength(3);
     if (flipKind !== kindOf('B')) {
       expect(allTiles.filter((t) => t.sub)).toHaveLength(4);
-      expect(allTiles.filter((t) => t.sub).every((t) => hz.hzKindOf(t) === flipKind)).toBe(true);
+      expect(allTiles.filter((t) => t.sub).every((t) => hzKindOf(t) === flipKind)).toBe(true);
     }
     // 白板当一万：白板 23789 万 123 筒 123 条 东东 可以胡
     const one = kindOf('1m');
@@ -687,8 +688,8 @@ describe('遂昌麻将 · 调试', () => {
     const s = baseState(players, { wall: pool.tiles('1m 2m 3m 4m') });
     const next = act(s, 0, { type: 'debug', kind: kindOf('3m') });
     expect(next.debugDraw?.seat).toBe(0);
-    expect(hz.hzKindOf(next.debugDraw!.tile)).toBe(kindOf('3m'));
-    expect(next.wall.map((t) => hz.hzKindOf(t))).not.toContain(kindOf('3m'));
+    expect(hzKindOf(next.debugDraw!.tile)).toBe(kindOf('3m'));
+    expect(next.wall.map((t) => hzKindOf(t))).not.toContain(kindOf('3m'));
     expect(next.wall).toHaveLength(3);
   });
 
