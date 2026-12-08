@@ -1,19 +1,17 @@
+/* 逃离亚特兰蒂斯：桌面端整屏棋盘，所有滚动都发生在面板内部 */
 .atl {
   position: absolute;
   inset: 0;
-  overflow: auto;
-  padding: 14px clamp(12px, 2vw, 30px) 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px clamp(10px, 2vw, 26px) 14px;
   color: #f1eadc;
-  background: radial-gradient(ellipse at 30% 45%, #1a4b53aa, transparent 65%);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 30% 40%, #1a4b53aa, transparent 65%);
 }
 .atl button {
   font: inherit;
-}
-.atl__header {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 16px;
 }
 .atl h2,
 .atl h3,
@@ -22,30 +20,46 @@
   margin: 0;
 }
 .atl h2 {
-  font-size: clamp(20px, 2vw, 30px);
+  font-size: clamp(19px, 1.8vw, 28px);
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
 }
 .atl__eyebrow {
+  display: block;
   font-size: 10px;
   letter-spacing: 0.16em;
   color: #b8d4c9;
-  line-height: 1.8;
+  line-height: 1.9;
+}
+
+/* ---------- 顶部 ---------- */
+.atl__header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 .atl__terrain-count {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   margin-left: auto;
   font-size: 12px;
   color: #d6dfce;
 }
 .atl__terrain-count span {
   display: flex;
-  gap: 8px;
-  align-items: center;
+  gap: 7px;
+  align-items: baseline;
+}
+.atl__terrain-count span.is-active {
+  color: #ffe6ae;
+}
+.atl__terrain-count span.is-active b {
+  color: #fff3d2;
+  text-shadow: 0 0 12px #ffd98a66;
 }
 .atl__terrain-count b {
-  font-size: 20px;
+  font-size: 19px;
   color: #f3cc88;
   font-variant-numeric: tabular-nums;
 }
@@ -58,21 +72,21 @@
   font-size: 12px !important;
 }
 .atl__players {
+  flex: none;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 6px;
 }
 .atl__player {
   display: flex;
   align-items: center;
   gap: 7px;
-  background: #0c293a99;
-  border: 1px solid #ffffff16;
-  border-radius: 12px;
-  padding: 9px;
   min-width: 0;
+  padding: 7px 9px;
+  border-radius: 11px;
+  border: 1px solid #ffffff16;
   border-left: 3px solid var(--player);
+  background: #0c293a99;
 }
 .atl__player.is-active {
   background: #254b53;
@@ -84,63 +98,104 @@
   font-weight: 800;
   color: var(--player);
 }
-.atl__player .seat__sub {
-  font-size: 10px;
-}
 .atl__player .seat__name {
   font-size: 12px;
 }
+.atl__player .seat__sub {
+  font-size: 10px;
+}
+.atl__quick-rules {
+  flex: none;
+  max-height: 24vh;
+  overflow: auto;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #e5c58455;
+  background: #183e46;
+  font-size: 12px;
+  line-height: 1.85;
+}
+.atl__quick-rules b {
+  color: #f0d29a;
+}
+
+/* ---------- 主区：棋盘 + 侧栏 ---------- */
 .atl__main {
+  flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 16px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 12px;
+  align-items: stretch;
 }
 .atl__ocean {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   min-width: 0;
+  border-radius: 16px;
   border: 1px solid #89b7b333;
   background: #102f3a;
-  border-radius: 18px;
+  box-shadow: 0 16px 44px #00151a44;
   overflow: hidden;
-  box-shadow: 0 18px 50px #00151a44;
 }
 .atl__map-tools {
-  padding: 12px 14px;
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  color: #adc9c9;
-  font-size: 11px;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #cfe0d8;
+  border-bottom: 1px solid #ffffff12;
 }
-.atl__map-tools span,
-.atl__map-tools div {
+.atl__step {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  min-width: 0;
+  color: #f4e3bd;
 }
-.atl__map-tools button {
+.atl__zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  color: #a9c3bd;
+  font-size: 11px;
+}
+.atl__zoom button {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 30px;
+  width: 28px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid #ffffff20;
   background: #ffffff09;
   color: #e6eee3;
-  border: 1px solid #ffffff20;
-  border-radius: 7px;
   cursor: pointer;
 }
-.atl__map-tools button:disabled {
+.atl__zoom button:disabled {
   opacity: 0.3;
+  cursor: default;
 }
+
+/* 地图：填满剩余高度，缩放后内部滚动，不带动整页 */
 .atl__map-scroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: auto;
-  max-height: 72vh;
+  overscroll-behavior: contain;
+  background: #0d2a34;
 }
 .atl__map {
+  flex: none;
   display: block;
-  min-height: 300px;
-  max-height: none;
+  max-width: none;
 }
 .atl__cell {
   cursor: pointer;
@@ -155,17 +210,35 @@
 }
 .atl__cell.is-target > polygon {
   stroke: #ebcb80;
-  stroke-width: 1.8;
+  stroke-width: 1.6;
+}
+/* 沉没阶段：同类地形里，亮色是现在能沉的，暗色要等同类先沉完 */
+.atl__sink {
+  fill: #04161d40;
+  stroke: #e8c88482;
+  stroke-width: 0.9;
+  stroke-dasharray: 3 2;
+  pointer-events: none;
+}
+.atl__sink.is-ready {
+  fill: #ffd16670;
+  stroke: #fff1c4;
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+.atl__cell.is-mine > polygon {
+  stroke: #9fe0c8;
+  stroke-width: 1.3;
+  stroke-dasharray: 3 2.5;
+}
+.atl__cell.is-source > polygon {
+  stroke: #fff6d5;
+  stroke-width: 3;
 }
 .atl__cell:hover > polygon,
 .atl__cell:focus-visible > polygon {
   stroke: #ffffff;
-  stroke-width: 2.5;
-}
-.atl__cell.is-selected > polygon {
-  stroke: #fff4cc;
-  stroke-width: 3;
-  filter: brightness(1.2);
+  stroke-width: 2.4;
 }
 .atl__terrain-label {
   fill: #102f3a99;
@@ -175,34 +248,130 @@
 }
 .atl__count {
   fill: #fff7d2;
+  font-size: 8px;
+  font-weight: 700;
   paint-order: stroke;
   stroke: #153c4b;
   stroke-width: 2px;
-  font-size: 8px;
-  font-weight: 700;
 }
-.atl__legend {
+
+/* 底部动作区：所有要点的按钮都在这里，避免眼睛来回找 */
+/* 翻开地形后的效果说明 */
+.atl__event {
+  flex: none;
   display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding: 12px 14px;
-  color: #97b6b6;
-  font-size: 10px;
-  border-top: 1px solid #ffffff0d;
+  align-items: baseline;
+  gap: 9px;
+  padding: 9px 12px;
+  background: #3b2f1acc;
+  border-top: 1px solid #e8c88466;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #f0e4c9;
 }
+.atl__event b {
+  flex: none;
+  color: #ffd98a;
+}
+
+.atl__tray {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 54px;
+  padding: 9px 12px;
+  border-top: 1px solid #ffffff12;
+  background: #0b2530cc;
+}
+.atl__tray-hint {
+  font-size: 12px;
+  color: #a9c3bd;
+}
+.atl__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.atl__choices button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid #a4c2b533;
+  background: #ffffff07;
+  color: #eee7d7;
+  font-size: 12px;
+  cursor: pointer;
+}
+.atl__choices button b {
+  color: #efd19b;
+}
+.atl__choices button.is-picked {
+  border-color: #f3cc88;
+  background: #a67d3d44;
+}
+/* 手牌能力：名称 + 一句话说明 */
+.atl__abilities {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.atl__ability {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.atl__ability small {
+  flex: 1;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: #a8c0ba;
+}
+.atl__ability button {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #a4c2b533;
+  background: #ffffff07;
+  color: #f3e8d2;
+  font-size: 12px;
+  cursor: pointer;
+}
+.atl__ability button.is-picked {
+  border-color: #f3cc88;
+  background: #a67d3d44;
+}
+.atl__ability button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.atl__choices button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ---------- 侧栏 ---------- */
 .atl__side {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-width: 0;
+  padding-right: 2px;
 }
 .atl__phase,
 .atl__panel,
+.atl__legend-card,
 .atl__log {
-  padding: 14px;
-  background: #102e3bcc;
-  border: 1px solid #ffffff16;
+  padding: 12px 14px;
   border-radius: 12px;
+  border: 1px solid #ffffff16;
+  background: #102e3bcc;
 }
 .atl__phase {
   border-left: 3px solid #7d9995;
@@ -215,87 +384,44 @@
 .atl h4 {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 .atl h3 {
-  font-size: 18px;
-  margin: 5px 0;
+  font-size: 17px;
+  margin: 4px 0;
 }
 .atl h4 {
   font-size: 12px;
   color: #d6dfce;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 .atl__phase p {
   font-size: 12px;
-  color: #cbded4;
   line-height: 1.8;
+  color: #cbded4;
 }
-.atl__choices,
-.atl__actions,
-.atl__units {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-.atl__choices button,
-.atl__units button {
-  border: 1px solid #a4c2b533;
-  border-radius: 8px;
-  padding: 9px 11px;
-  color: #eee7d7;
-  background: #ffffff07;
-  cursor: pointer;
-  font-size: 12px;
-}
-.atl__choices button {
+.atl__legend-card {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-}
-.atl__choices button b {
-  color: #efd19b;
-}
-.atl__choices button.is-picked,
-.atl__units button.is-picked {
-  border-color: #f3cc88;
-  background: #a67d3d44;
-}
-.atl__choices button:disabled,
-.atl__units button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.atl__units {
-  flex-direction: column;
-  margin-bottom: 10px;
-}
-.atl__units button {
-  display: flex;
-  align-items: center;
   gap: 6px;
-  text-align: left;
-}
-.atl__units i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex: none;
-}
-.atl__actions {
-  max-height: 260px;
-  overflow: auto;
-}
-.atl__actions .btn {
-  white-space: normal;
-  text-align: left;
-  font-size: 12px;
-}
-.atl__hint {
   font-size: 11px;
-  color: #aec6bd;
-  line-height: 1.7;
-  padding: 6px 2px;
+  color: #b9ccc6;
+}
+.atl__legend-card .dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: #f3cc88;
+}
+.atl__legend-card .dot.is-sink {
+  background: #ffd98a55;
+  border: 1px solid #ffe6ae;
+}
+.atl__legend-card .dot.is-target {
+  background: transparent;
+  border: 1.5px solid #ebcb80;
 }
 .atl__log {
   font-size: 11px;
@@ -307,81 +433,39 @@
 }
 .atl__log ol {
   padding-left: 18px;
-  margin-bottom: 0;
+  margin: 8px 0 0;
   max-height: 150px;
   overflow: auto;
 }
 .atl__log li {
-  line-height: 1.8;
-  padding-bottom: 5px;
+  line-height: 1.75;
+  padding-bottom: 4px;
 }
-.atl__quick-rules {
-  padding: 14px 18px;
-  background: #183e46;
-  border: 1px solid #e5c58455;
-  border-radius: 12px;
-  margin-bottom: 14px;
-  font-size: 12px;
-  line-height: 1.9;
-}
-.atl__quick-rules b {
-  color: #f0d29a;
-}
-.atl__result {
-  padding: 18px;
-  background: #ead9b6;
-  color: #283d40;
-  border-radius: 12px;
-}
-.atl__result > div:not(.atl__actions) {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  margin: 10px 0;
+.atl__result h3 {
+  margin: 8px 0;
 }
 .atl__result p {
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.7;
+  color: #4b5b57;
 }
-.atl__result .atl__actions {
-  margin-top: 15px;
+.atl__result > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin: 8px 0;
 }
-@media (min-width: 1600px) {
-  .atl__main {
-    grid-template-columns: minmax(0, 1fr) 350px;
-  }
-}
-@media (max-width: 850px) {
-  .atl__main {
-    grid-template-columns: minmax(0, 1fr) 240px;
-    gap: 10px;
-  }
-  .atl__header {
-    gap: 10px;
-  }
-  .atl__players {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .atl__player {
-    padding: 7px;
-  }
-  .atl__player .seat__sub {
-    font-size: 9px;
-  }
-}
-@media (max-width: 600px) {
+
+/* ---------- 窄屏：允许整页滚动，动作区保持可见 ---------- */
+@media (max-width: 760px) {
   .atl {
-    padding: 10px 10px 24px;
-  }
-  .atl__main {
-    grid-template-columns: 1fr;
-  }
-  .atl__players {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    overflow: auto;
+    display: block;
+    padding: 10px 10px 20px;
   }
   .atl__header {
     flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 10px;
   }
   .atl__header > div:first-child {
@@ -390,25 +474,36 @@
   .atl__terrain-count {
     order: 3;
     width: 100%;
-    justify-content: space-around;
+    justify-content: space-between;
+  }
+  .atl__terrain-count span.is-active {
+    color: #ffe6ae;
+  }
+  .atl__terrain-count span.is-active b {
+    color: #fff3d2;
+    text-shadow: 0 0 12px #ffd98a66;
   }
   .atl__terrain-count b {
     font-size: 17px;
   }
+  .atl__players {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 10px;
+  }
+  .atl__main {
+    display: block;
+  }
+  .atl__ocean {
+    margin-bottom: 10px;
+  }
   .atl__map-scroll {
-    max-height: 58vh;
+    height: 56vh;
+    flex: none;
   }
   .atl__side {
-    gap: 8px;
+    overflow: visible;
   }
-  .atl__phase {
-    position: sticky;
-    top: -10px;
-    z-index: 2;
-    box-shadow: 0 5px 14px #00151a33;
-  }
-  .atl__choices button,
-  .atl__units button {
+  .atl__choices button {
     min-height: 40px;
   }
 }

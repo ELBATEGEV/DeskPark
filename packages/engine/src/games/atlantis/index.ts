@@ -73,6 +73,7 @@ function startTurn(st: AtState, seat: number) {
   st.turnNo++;
   st.players[seat].turns++;
   st.phase = 'ability';
+  st.reveal = null;
   st.movesLeft = 3;
   st.swum = [];
   st.die = null;
@@ -222,6 +223,7 @@ export const atlantis: GameDefinition<AtState, AtAction, AtView, AtOptions> = {
       winners: [],
       endReason: null,
       serial: 0,
+      reveal: null,
     };
     const values =
       players.length === 5
@@ -323,6 +325,8 @@ export const atlantis: GameDefinition<AtState, AtAction, AtView, AtOptions> = {
           st.players[seat].hand.push(tile);
           break;
         }
+        // 只有立即生效的地形是公开信息；抽到手里的能力牌绝不能进视图。
+        st.reveal = { effect: tile.effect, at: c.id };
         log(
           st,
           `地形即时效果：${({ boat: '出现空船', shark: '出现鲨鱼', whale: '出现鲸鱼', whirlpool: '漩涡', volcano: '火山' } as Record<string, string>)[tile.effect]}`,
@@ -446,6 +450,7 @@ export const atlantis: GameDefinition<AtState, AtAction, AtView, AtOptions> = {
       defense: st.defense
         ? { creature: st.defense.creature, at: st.defense.at, waiting: st.defense.waiting }
         : null,
+      reveal: st.reveal,
       log: st.log,
       winners: st.winners,
       endReason: st.endReason,

@@ -310,4 +310,50 @@ describe('Atlantis classic engine', () => {
     expect(s.turn).toBe(1);
     expect(s.phase).toBe('ability');
   });
+  it('鲸鱼可以和空船停在同一海格，只会掀翻载人的船', () => {
+    let s = blank();
+    s.boats = [{ id: 'b', at: 'a' }];
+    s.creatures = [{ id: 'w', kind: 'whale', at: 'b' }];
+    s.phase = 'creature';
+    s.die = 'whale';
+    s.creatureMovesLeft = 3;
+    s = run(s, 0, { type: 'moveCreature', creature: 'w', to: 'a' });
+    expect(s.creatures.find((m) => m.id === 'w')!.at).toBe('a');
+    expect(s.boats).toEqual([{ id: 'b', at: 'a' }]);
+    expect(s.phase).toBe('creature');
+
+    let t = blank();
+    t.boats = [{ id: 'b', at: 'a' }];
+    const p = person(t, 0, 'a', 'b');
+    t.creatures = [{ id: 'w', kind: 'whale', at: 'b' }];
+    t.phase = 'creature';
+    t.die = 'whale';
+    t.creatureMovesLeft = 3;
+    t = run(t, 0, { type: 'moveCreature', creature: 'w', to: 'a' });
+    expect(t.boats).toEqual([]);
+    expect(t.people.find((x) => x.id === p.id)!.boat).toBeNull();
+    expect(t.people.find((x) => x.id === p.id)!.status).toBe('alive');
+  });
+  it('翻开的即时地形会随视图下发给所有人，并在下一回合清空', () => {
+    let s = blank();
+    s.phase = 'sink';
+    s.hiddenTiles.l = { id: 'w', effect: 'whirlpool' };
+    s = run(s, 0, { type: 'sink', at: 'l' });
+    expect(atlantis.view(s, 0).reveal).toEqual({ effect: 'whirlpool', at: 'l' });
+    expect(atlantis.view(s, 2).reveal).toEqual({ effect: 'whirlpool', at: 'l' });
+    s = run(s, 0, { type: 'roll' });
+    s = run(s, 0, { type: 'pass' });
+    expect(s.reveal).toBeNull();
+  });
+  it('抽到手里的能力牌不会通过视图泄露给其他玩家', () => {
+    let s = blank();
+    s.phase = 'sink';
+    s.hiddenTiles.l = { id: 'h', effect: 'repelShark' };
+    s = run(s, 0, { type: 'sink', at: 'l' });
+    expect(s.players[0].hand).toHaveLength(1);
+    expect(atlantis.view(s, 0).reveal).toBeNull();
+    expect(atlantis.view(s, 1).reveal).toBeNull();
+    expect(JSON.stringify(atlantis.view(s, 1))).not.toContain('repelShark');
+    expect(atlantis.view(s, 0).hand).toEqual([{ id: 'h', effect: 'repelShark' }]);
+  });
 });

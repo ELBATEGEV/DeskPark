@@ -95,6 +95,7 @@ export interface AtView {
   die: AtCreatureKind | null;
   creatureMovesLeft: number;
   defense: { creature: string; at: string; waiting: Seat[] } | null;
+  reveal: { effect: AtEffect; at: string } | null;
   log: string[];
   winners: Seat[];
   endReason: string | null;
@@ -127,4 +128,6 @@ export interface AtState {
   winners: Seat[];
   endReason: string | null;
   serial: number;
+  /** 本回合刚翻开的地形效果，用于界面解释；下一个回合开始时清空 */
+  reveal: { effect: AtEffect; at: string } | null;
 }
