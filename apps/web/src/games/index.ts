@@ -2,6 +2,7 @@ import type { Card } from '@park/engine';
 import type { ComponentType } from 'react';
 import { lazy } from 'react';
 import type { GameController } from '../lib/controller';
+import { AtlantisArt } from './atlantis/art';
 import { ChessArt } from './chess/pieces';
 import { GemGuildArt } from './gemguild/art';
 import { HexArt } from './hexisle/art';
@@ -135,6 +136,15 @@ export const GAME_UIS: GameUI[] = [
     showcase: [],
     Art: GemGuildArt,
     people: '2–4 人',
+  },
+  {
+    id: 'atlantis',
+    Board: lazy(() => import('./atlantis/AtlantisBoard')),
+    tint: ['#397d81', '#123c50'],
+    showcase: [],
+    Art: AtlantisArt,
+    people: '2–6 人',
+    badge: '经典逃生',
   },
   {
     id: 'highcard',

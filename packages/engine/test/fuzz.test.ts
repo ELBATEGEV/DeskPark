@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AnyGame } from '../src';
 import {
   Rng,
+  atlantis,
   SYSTEM_SEAT,
   chess,
   doudizhu,
@@ -232,6 +233,27 @@ describe('畸形动作模糊测试（模拟恶意联机客户端）', () => {
   it('中国象棋', () => {
     for (let seed = 1; seed <= 3; seed++)
       fuzz(xiangqi, 2, { level: 1, side: seed % 2 ? 'r' : 'b' }, ['move', 'resign', 'undo'], seed);
+  });
+  it('亚特兰蒂斯', () => {
+    for (let seed = 1; seed <= 6; seed++)
+      fuzz(
+        atlantis,
+        2 + (seed % 5),
+        {},
+        [
+          'placePerson',
+          'placeBoat',
+          'boardPerson',
+          'movePerson',
+          'moveBoat',
+          'sink',
+          'roll',
+          'moveCreature',
+          'playTile',
+          'pass',
+        ],
+        seed,
+      );
   });
   it('比大小：非出牌动作不能冒充「继续」', () => {
     for (let seed = 1; seed <= 15; seed++) fuzz(highcard, 4, { rounds: 2 }, ['choose'], seed);

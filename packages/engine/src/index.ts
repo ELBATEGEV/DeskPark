@@ -7,6 +7,7 @@ export * from './core/ai';
 export * from './core/coach';
 
 import { registerGame } from './core/registry';
+import { atlantis } from './games/atlantis';
 import { chess } from './games/chess';
 import { doudizhu } from './games/doudizhu';
 import { gemguild } from './games/gemguild';
@@ -20,6 +21,7 @@ import { suichang } from './games/suichang';
 import { texas } from './games/texas';
 import { xiangqi } from './games/xiangqi';
 
+export * as at from './games/atlantis';
 export * as ddz from './games/doudizhu';
 export * as gd from './games/guandan';
 export * as tx from './games/texas';
@@ -46,6 +48,7 @@ export {
   onecard,
   hexisle,
   gemguild,
+  atlantis,
   highcard,
 };
 
@@ -62,6 +65,7 @@ for (const g of [
   onecard,
   hexisle,
   gemguild,
+  atlantis,
   highcard,
 ])
   registerGame(g);

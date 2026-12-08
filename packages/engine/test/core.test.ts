@@ -26,6 +26,7 @@ describe('基础设施', () => {
       'onecard',
       'hexisle',
       'gemguild',
+      'atlantis',
       'highcard',
     ]);
     const ddz = listGames()[0];
